@@ -13,7 +13,7 @@ Open http://localhost:5173. The equivalent command is `python3 -m http.server 51
 ## Content and presentation
 
 - `index.html`: homepage, professional experience and engineering notes.
-- `assets/js/projects.js`: seven project case studies in display order.
+- `assets/js/projects.js`: eight project case studies in display order.
 - `assets/js/main.js`: filters, dialogs, chapter synchronization, shared URLs and browser history.
 - `assets/js/investigation.js`: Fraud Investigation architecture and record diagrams.
 - `assets/js/explorers.js`: client-side retrieval weighting, documented fraud thresholds and technical visuals.

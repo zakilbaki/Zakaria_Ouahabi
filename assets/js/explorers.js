@@ -7,6 +7,15 @@ const retrievalExamples=[
 ];
 const explorerShell=(label,title,body)=>`<div class="technical-visual"><p class="technical-label">${label}</p><h4>${title}</h4>${body}</div>`;
 window.portfolioVisual = function(type){
+ if (type === 'cac40Architecture') return explorerShell('SYSTEM ARCHITECTURE', 'From PDF to cited answer.', `
+   <ol class="pipeline-list">
+     <li><strong>Index the reports</strong><span>PyMuPDF extracts page-aware text and tables into separate Elasticsearch indexes.</span></li>
+     <li><strong>Retrieve and rerank</strong><span>BM25 and BGE-M3 rankings are fused with RRF, then reranked by a cross-encoder.</span></li>
+     <li><strong>Check the evidence</strong><span>LangGraph coordinates Gemini and a conditional second pass. Citation references and numeric support are checked.</span></li>
+     <li><strong>Open the source</strong><span>FastAPI returns the answer or abstention. Streamlit opens the corresponding PDF page.</span></li>
+   </ol>
+   <a href="https://github.com/zakilbaki/rag-cac40/blob/main/docs/engineering.md" target="_blank" rel="noreferrer">Read the engineering guide</a>
+ `);
  if(type==='thresholdExplorer') return explorerShell('RECORDED OPERATING POINTS','What changes with the threshold?',`<label for="policy-choice">Operating point</label><select id="policy-choice" data-policy-choice>${operatingPoints.map(p=>`<option ${p.name==='P90'?'selected':''}>${p.name}</option>`).join('')}</select><div data-policy-result aria-live="polite">${policyResult(operatingPoints[2])}</div><p class="technical-context">Selected and measured on the same chronological evaluation period. These are retrospective policy choices.</p>`);
  if(type==='ragExplorer') return explorerShell('RERANKING EXPLORER','Meaning meets lexical coverage.',`<p class="technical-context">Question: How is source provenance preserved? Excerpts adapted from the project documentation, with illustrative component scores.</p><label for="rag-weight">Vector weight: <output id="rag-weight-value">60%</output></label><input id="rag-weight" data-rag-weight type="range" min="0" max="100" step="5" value="60" aria-describedby="rag-formula"><p id="rag-formula" class="technical-context">60% vector + 40% lexical</p><ol data-rag-ranking aria-live="polite">${rankPassages(60)}</ol><a href="https://github.com/zakilbaki/paperpal-rag-assistant/blob/main/docs/rag-architecture-decisions.md" target="_blank" rel="noreferrer">Read the design decisions</a>`);
  if(type==='ragArchitecture') return explorerShell('REPRODUCIBLE RETRIEVAL','From PDF to cited context.',`<ol class="pipeline-list"><li><strong>Extract and chunk</strong><span>Page boundaries · 220 tokens · 40-token overlap</span></li><li><strong>Store and embed</strong><span>MongoDB text + offsets · MiniLM 384 dimensions</span></li><li><strong>Retrieve and rerank</strong><span>Chroma: up to 20 candidates · 60% vector / 40% lexical</span></li><li><strong>Build the context</strong><span>Up to 5 passages · 1,200-token budget · stable citations</span></li></ol><p class="technical-context">FastAPI coordinates retrieval. Streamlit presents the reading experience. Docker packages the services.</p>`);

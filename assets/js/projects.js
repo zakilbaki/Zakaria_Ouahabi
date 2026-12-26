@@ -1,5 +1,86 @@
 window.portfolioProjects = [
   {
+    "id": "rag-cac40",
+    "title": "CAC 40 Report Navigator",
+    "subtitle": "A financial Q&A system that traces answers back to five CAC 40 annual reports.",
+    "category": "Financial RAG · Document retrieval",
+    "filterCategory": "AI systems",
+    "group": "Featured Systems",
+    "cardStack": [
+      "Elasticsearch",
+      "LangGraph",
+      "FastAPI"
+    ],
+    "stack": [
+      "Python",
+      "PyMuPDF",
+      "Elasticsearch",
+      "BGE-M3",
+      "LangGraph",
+      "Gemini",
+      "FastAPI",
+      "Streamlit",
+      "Docker"
+    ],
+    "caseStudyDemo": true,
+    "caseStudyCategory": "Financial document retrieval · RAG",
+    "caseStudyTitle": "CAC 40 Report Navigator",
+    "caseStudySubtitle": "A financial Q&A system that traces answers back to five CAC 40 annual reports.",
+    "image": "assets/visuals/rag-cac40/cover.png",
+    "imageAlt": "CAC 40 Report Navigator cover with an annotated revenue chart and results table from BNP Paribas.",
+    "repo": "https://github.com/zakilbaki/rag-cac40",
+    "overview": [
+      {
+        "label": "The question",
+        "text": "Can a reader ask a financial question in French and verify the answer in the original report?"
+      },
+      {
+        "label": "My contribution",
+        "text": "I built the PDF ingestion pipeline, hybrid retrieval, citation checks, and evaluation workflow."
+      },
+      {
+        "label": "The corpus",
+        "text": "Five FY2025 annual reports covering 3,274 PDF pages, 2,420 extracted tables, and 14,036 chunks."
+      }
+    ],
+    "story": [
+      {
+        "eyebrow": "01 · Demo",
+        "title": "Ask a financial question in French.",
+        "body": "The demo starts with a question about LVMH’s year-end equity, opens the cited report page, then switches to Safran with a short follow-up.",
+        "image": "assets/visuals/rag-cac40/rag-cac40-demo.gif",
+        "imageAlt": "Animated walkthrough showing a cited LVMH response and a follow-up question about Safran.",
+        "enlarge": false
+      },
+      {
+        "eyebrow": "02 · PDF citation",
+        "title": "Check the answer on the original page.",
+        "body": "The citation opens page 325 of the LVMH PDF, where the consolidated balance sheet lists €68,949 million in total equity at year-end 2025. The viewer highlights the cited excerpt when it can locate it.",
+        "image": "assets/visuals/rag-cac40/citation.png",
+        "imageAlt": "RAG CAC 40 displaying the original LVMH annual report page referenced by its answer."
+      },
+      {
+        "eyebrow": "03 · Architecture",
+        "title": "Find evidence in text and tables.",
+        "body": "PyMuPDF extracts text and tables into two Elasticsearch indexes. Reciprocal rank fusion combines lexical and dense retrieval, and a cross-encoder reranks the candidates. LangGraph can request a second pass when the initial evidence is weak.",
+        "visualType": "cac40Architecture"
+      },
+      {
+        "eyebrow": "04 · Evaluation",
+        "title": "When is a second pass worth it?",
+        "body": "On 100 held-out questions, adaptive v5 raised required-fact completeness from 65% to 70% compared with single-pass v4. Median retrieval and generation latency increased from 4.4 s to 7.5 s.",
+        "points": [
+          "Page Hit@10 stayed at 91% on the 80 annotated answer or clarification cases.",
+          "Both versions abstained on 18 of 20 unanswerable questions, as the demo illustrates with the Safran engine-price query.",
+          "An LLM judge scored completeness and faithfulness. Its judgments have yet to be validated by human review."
+        ],
+        "image": "assets/visuals/rag-cac40/abstention.png",
+        "imageAlt": "RAG CAC 40 showing “Preuves insuffisantes” when the retrieved Safran passages do not establish an engine list price.",
+        "caption": "<a href=\"https://github.com/zakilbaki/rag-cac40/blob/main/results/rag_eval/test_v5/paired_test_v4_test_v5.md\" target=\"_blank\" rel=\"noreferrer\">Read the paired v4 and v5 evaluation</a>"
+      }
+    ]
+  },
+  {
     "id": "fraud-investigation",
     "title": "Fraud Investigation",
     "subtitle": "A multi-agent investigation system combining transaction evidence, fraud scoring and cited policy guidance.",
