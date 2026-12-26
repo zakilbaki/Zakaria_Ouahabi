@@ -86,7 +86,8 @@
 .case-study-view[data-cover-layout="framed"] .case-study-hero-code { color: inherit; }
 .case-study-view[data-project="fraud-investigation"] { --cover-bg: #132724; --cover-accent: #acd4c7; }
 .case-study-view[data-project="paperpal"] { --cover-bg: #ece9f4; --cover-ink: #252137; --cover-accent: #5b4a91; }
-.case-study-view[data-project="online-retail-retention"] { --cover-bg: #f1ede5; --cover-ink: #2d2722; --cover-accent: #6a5441; }
+.case-study-view[data-project="online-retail-retention"] { --cover-bg: #553dd2; --cover-accent: #eee8ff; }
+.project-card--online-retail-retention .project-image { background: #553dd2; }
 .case-study-view[data-project="credit-card-fraud-detection"] { --cover-bg: #e8eff4; --cover-ink: #20323f; --cover-accent: #325771; }
 
 .case-study-view[data-project="rag-cac40"] figcaption a { text-decoration: underline; }

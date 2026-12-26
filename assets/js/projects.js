@@ -387,8 +387,8 @@ window.portfolioProjects = [
     "caseStudyTitle": "Understanding who may stop buying",
     "caseStudySubtitle": "From transaction histories to interpretable churn-risk scores and retention priorities.",
     "coverLayout": "framed",
-    "image": "assets/visuals/retail-retention/cover-customer-activity.png",
-    "imageAlt": "Monthly UCI Online Retail II chart comparing newly observed and existing buyers.",
+    "image": "assets/visuals/retail-retention/cover-online-shopping.png",
+    "imageAlt": "Illustration of a shopper using a laptop beside an online storefront and shopping bags.",
     "repo": "https://github.com/zakilbaki/online-retail-retention",
     "overview": [
       {
