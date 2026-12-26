@@ -53,24 +53,24 @@
 .hero-lede:has(.hero-tagline) { max-width:900px; }
 .hero-description { display:block; max-width:640px; margin-inline:auto; }
 
-/* Reuse the monogram as a decorative watermark on the default hero. */
+/* Keep the monogram behind the introduction and its controls. */
 html:not([data-hero]) .hero::after {
-  inset: auto max(1.25rem, calc((100% - 1350px) / 2)) -1rem auto;
+  inset: 52% auto auto 50%;
   z-index: 0;
-  width: clamp(16rem, 29vw, 28rem);
+  width: clamp(30rem, 61vw, 68rem);
   aspect-ratio: 473 / 512;
   background: #527194;
   -webkit-mask: url("../logos/z-signature.png") center / contain no-repeat;
   mask: url("../logos/z-signature.png") center / contain no-repeat;
-  opacity: .14;
+  transform: translate(-50%, -50%) rotate(54deg);
+  opacity: .105;
 }
 
 @media (max-width: 600px) {
   html:not([data-hero]) .hero::after {
-    right: -2.75rem;
-    bottom: -4.25rem;
-    width: clamp(11.5rem, 48vw, 15rem);
-    opacity: .11;
+    width: 110%;
+    transform: translate(-50%, -50%) rotate(28deg);
+    opacity: .085;
   }
 }
 
