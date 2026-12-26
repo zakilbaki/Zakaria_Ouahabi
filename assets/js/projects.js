@@ -484,8 +484,8 @@ window.portfolioProjects = [
     "layout": "standard",
     "status": "LightGBM + temporal validation",
     "coverLayout": "framed",
-    "image": "assets/visuals/credit-card-fraud/cover-alert-thresholds.png",
-    "imageAlt": "Precision and recall at four LightGBM thresholds, highlighting 90.5% precision and 76.0% recall at P90.",
+    "image": "assets/visuals/credit-card-fraud/cover-card-shield.png",
+    "imageAlt": "Illustration of a credit card under a blue protective dome surrounded by phishing hooks.",
     "caseStudyDemo": true,
     "repo": "https://github.com/zakilbaki/credit_card_fraud-",
     "stack": [

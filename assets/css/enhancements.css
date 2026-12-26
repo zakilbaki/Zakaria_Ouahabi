@@ -88,7 +88,8 @@
 .case-study-view[data-project="paperpal"] { --cover-bg: #ece9f4; --cover-ink: #252137; --cover-accent: #5b4a91; }
 .case-study-view[data-project="online-retail-retention"] { --cover-bg: #553dd2; --cover-accent: #eee8ff; }
 .project-card--online-retail-retention .project-image { background: #553dd2; }
-.case-study-view[data-project="credit-card-fraud-detection"] { --cover-bg: #e8eff4; --cover-ink: #20323f; --cover-accent: #325771; }
+.case-study-view[data-project="credit-card-fraud-detection"] { --cover-bg: #101f34; --cover-accent: #9de7ef; }
+.project-card--credit-card-fraud-detection .project-image { object-fit: contain; background: #101f34; }
 
 .case-study-view[data-project="rag-cac40"] figcaption a { text-decoration: underline; }
 
