@@ -61,8 +61,8 @@ window.portfolioProjects = [
       },
       {
         "eyebrow": "03 · Architecture",
-        "title": "Find evidence in text and tables.",
-        "body": "PyMuPDF extracts text and tables into two Elasticsearch indexes. Reciprocal rank fusion combines lexical and dense retrieval, and a cross-encoder reranks the candidates. LangGraph can request a second pass when the initial evidence is weak.",
+        "title": "Give tables their own search index.",
+        "body": "The LVMH example requires finding the total equity row and matching it to the 2025 column. A dedicated table index gives that kind of evidence its own route into the candidate set. The API checks citation references and numeric support, and LangGraph can request a second pass when the initial evidence is weak.",
         "visualType": "cac40Architecture"
       },
       {

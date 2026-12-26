@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="assets/css/refinements.css?v=20261125-polish" />
     <link rel="icon" href="assets/logos/z-signature.png" />
     <link rel="stylesheet" href="assets/css/investigation.css?v=20261125-polish" />
-    <link rel="stylesheet" href="assets/css/enhancements.css?v=rag-cac40" />
+    <link rel="stylesheet" href="assets/css/enhancements.css?v=cac40-table-story" />
 
     <!-- social:start -->
     <link rel="canonical" href="https://zakilbaki.github.io/Zakaria_Ouahabi/projects/rag-cac40/" />
@@ -48,7 +48,7 @@
       </nav>
     </header>
 
-    <article class="project-document"><a href="./#projects">All projects</a><h1>CAC 40 Report Navigator</h1><p>A financial Q&amp;A system that traces answers back to five CAC 40 annual reports.</p><h2>The question</h2><p>Can a reader ask a financial question in French and verify the answer in the original report?</p><h2>My contribution</h2><p>I built the PDF ingestion pipeline, hybrid retrieval, citation checks, and evaluation workflow.</p><h2>The corpus</h2><p>Five FY2025 annual reports covering 3,274 PDF pages, 2,420 extracted tables, and 14,036 chunks.</p><section><h2>Ask a financial question in French.</h2><p>The demo starts with a question about LVMH’s year-end equity, opens the cited report page, then switches to Safran with a short follow-up.</p></section><section><h2>Check the answer on the original page.</h2><p>The citation opens page 325 of the LVMH PDF, where the consolidated balance sheet lists €68,949 million in total equity at year-end 2025. The viewer highlights the cited excerpt when it can locate it.</p></section><section><h2>Find evidence in text and tables.</h2><p>PyMuPDF extracts text and tables into two Elasticsearch indexes. Reciprocal rank fusion combines lexical and dense retrieval, and a cross-encoder reranks the candidates. LangGraph can request a second pass when the initial evidence is weak.</p></section><section><h2>When is a second pass worth it?</h2><p>On 100 held-out questions, adaptive v5 raised required-fact completeness from 65% to 70% compared with single-pass v4. Median retrieval and generation latency increased from 4.4 s to 7.5 s.</p><ul><li>Page Hit@10 stayed at 91% on the 80 annotated answer or clarification cases.</li><li>Both versions abstained on 18 of 20 unanswerable questions, as the demo illustrates with the Safran engine-price query.</li><li>An LLM judge scored completeness and faithfulness. Its judgments have yet to be validated by human review.</li></ul></section><a href="https://github.com/zakilbaki/rag-cac40">View source code</a></article>
+    <article class="project-document"><a href="./#projects">All projects</a><h1>CAC 40 Report Navigator</h1><p>A financial Q&amp;A system that traces answers back to five CAC 40 annual reports.</p><h2>The question</h2><p>Can a reader ask a financial question in French and verify the answer in the original report?</p><h2>My contribution</h2><p>I built the PDF ingestion pipeline, hybrid retrieval, citation checks, and evaluation workflow.</p><h2>The corpus</h2><p>Five FY2025 annual reports covering 3,274 PDF pages, 2,420 extracted tables, and 14,036 chunks.</p><section><h2>Ask a financial question in French.</h2><p>The demo starts with a question about LVMH’s year-end equity, opens the cited report page, then switches to Safran with a short follow-up.</p></section><section><h2>Check the answer on the original page.</h2><p>The citation opens page 325 of the LVMH PDF, where the consolidated balance sheet lists €68,949 million in total equity at year-end 2025. The viewer highlights the cited excerpt when it can locate it.</p></section><section><h2>Give tables their own search index.</h2><p>The LVMH example requires finding the total equity row and matching it to the 2025 column. A dedicated table index gives that kind of evidence its own route into the candidate set. The API checks citation references and numeric support, and LangGraph can request a second pass when the initial evidence is weak.</p></section><section><h2>When is a second pass worth it?</h2><p>On 100 held-out questions, adaptive v5 raised required-fact completeness from 65% to 70% compared with single-pass v4. Median retrieval and generation latency increased from 4.4 s to 7.5 s.</p><ul><li>Page Hit@10 stayed at 91% on the 80 annotated answer or clarification cases.</li><li>Both versions abstained on 18 of 20 unanswerable questions, as the demo illustrates with the Safran engine-price query.</li><li>An LLM judge scored completeness and faithfulness. Its judgments have yet to be validated by human review.</li></ul></section><a href="https://github.com/zakilbaki/rag-cac40">View source code</a></article>
     <main id="main">
       <section class="hero" id="top" aria-label="Introduction">
         <div class="hero-content">
@@ -242,9 +242,9 @@
       <a href="#top">Back to top</a>
     </footer>
 
-    <script src="assets/js/projects.js?v=rag-cac40"></script>
+    <script src="assets/js/projects.js?v=cac40-table-story"></script>
     <script src="assets/js/investigation.js?v=20261125-polish"></script>
-    <script src="assets/js/explorers.js?v=rag-cac40"></script>
+    <script src="assets/js/explorers.js?v=cac40-table-story"></script>
     <script src="assets/js/main.js?v=20261125-polish"></script>
   </body>
 </html>

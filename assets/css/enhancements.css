@@ -91,3 +91,28 @@
   .case-study-view[data-project="rag-cac40"] .case-study-image { grid-area: 2 / 1; }
   .case-study-view[data-project="rag-cac40"] .case-study-title { font-size: clamp(2rem, 7vw, 3rem); }
 }
+
+.technical-visual .cac40-table-problem {
+  margin: -0.5rem 0 1rem;
+  color: #52656a;
+}
+.cac40-table-solution {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #285b55;
+}
+.cac40-table-solution span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #d9e8e3;
+  font-size: 1.125rem;
+}
+.cac40-table-solution h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
