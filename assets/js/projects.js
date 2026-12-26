@@ -26,8 +26,8 @@ window.portfolioProjects = [
     "caseStudyCategory": "Financial document retrieval · RAG",
     "caseStudyTitle": "CAC 40 Report Navigator",
     "caseStudySubtitle": "A financial Q&A system that traces answers back to five CAC 40 annual reports.",
-    "image": "assets/visuals/rag-cac40/cover.png",
-    "imageAlt": "CAC 40 Report Navigator cover with an annotated revenue chart and results table from BNP Paribas.",
+    "image": "assets/visuals/rag-cac40/cover-two-reports.png",
+    "imageAlt": "CAC 40 Report Navigator cover showing a BNP Paribas revenue chart and a highlighted passage from the LVMH annual report side by side.",
     "repo": "https://github.com/zakilbaki/rag-cac40",
     "overview": [
       {

@@ -61,7 +61,7 @@
   gap: clamp(1.5rem, 3vw, 3rem);
   min-height: 0;
   padding: clamp(4.5rem, 7vw, 6.5rem) max(24px, calc((100% - 1280px) / 2));
-  background: #101e2b;
+  background: #23233a;
 }
 .case-study-view[data-project="rag-cac40"] .case-study-image {
   position: static;
@@ -75,7 +75,7 @@
   position: static;
   grid-area: 1 / 1;
 }
-.case-study-view[data-project="rag-cac40"] .case-study-category { color: #b7d7cc; }
+.case-study-view[data-project="rag-cac40"] .case-study-category { color: #e6d9f1; }
 .case-study-view[data-project="rag-cac40"] .case-study-title {
   max-width: 16ch;
   font-size: clamp(2.4rem, 4.4vw, 4.1rem);
