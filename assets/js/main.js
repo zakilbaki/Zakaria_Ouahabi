@@ -1249,6 +1249,7 @@ function openCaseStudy(button, navigate = true) {
   setProjectMetadata(project);
   activeCaseStudyButton = button;
   caseStudyView.dataset.project = project.id;
+  caseStudyView.dataset.coverLayout = project.coverLayout || "";
   caseStudyImage.src = project.image;
   caseStudyImage.alt = project.imageAlt || "";
   caseStudyView.querySelector(".case-study-category").textContent = project.caseStudyCategory || project.category;
@@ -1495,7 +1496,7 @@ function setProjectMetadata(project) {
   for (const key of ['og:description','twitter:description']) document.querySelector(`meta[property="${key}"],meta[name="${key}"]`)?.setAttribute('content',description);
   document.querySelector('link[rel="canonical"]')?.setAttribute('href',url);
   document.querySelector('meta[property="og:url"]')?.setAttribute('content',url);
-  const image = new URL(project?.image || 'assets/visuals/fraud-investigation/cover-editorial-v2.jpg',document.baseURI).href;
+  const image = new URL(project?.image || 'assets/visuals/fraud-investigation/cover-copilot-demo.png',document.baseURI).href;
   for (const key of ['og:image','twitter:image']) document.querySelector(`meta[property="${key}"],meta[name="${key}"]`)?.setAttribute('content',image);
 }
 function projectFromLocation() {

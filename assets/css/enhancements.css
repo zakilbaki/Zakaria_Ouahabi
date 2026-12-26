@@ -53,43 +53,52 @@
 .hero-lede:has(.hero-tagline) { max-width:900px; }
 .hero-description { display:block; max-width:640px; margin-inline:auto; }
 
-/* The CAC 40 cover contains report excerpts that need their full frame. */
-.case-study-view[data-project="rag-cac40"] .case-study-hero {
+/* Documentary covers need their full frame to keep the visual evidence legible. */
+.case-study-view[data-cover-layout="framed"] .case-study-hero {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(1.5rem, 3vw, 3rem);
   min-height: 0;
   padding: clamp(4.5rem, 7vw, 6.5rem) max(24px, calc((100% - 1280px) / 2));
-  background: #23233a;
+  background: var(--cover-bg, #23233a);
 }
-.case-study-view[data-project="rag-cac40"] .case-study-image {
+.case-study-view[data-cover-layout="framed"] .case-study-image {
   position: static;
   grid-area: 1 / 2;
   width: 100%;
   height: auto;
   object-fit: contain;
 }
-.case-study-view[data-project="rag-cac40"] .case-study-shade { display: none; }
-.case-study-view[data-project="rag-cac40"] .case-study-heading {
+.case-study-view[data-cover-layout="framed"] .case-study-shade { display: none; }
+.case-study-view[data-cover-layout="framed"] .case-study-heading {
   position: static;
   grid-area: 1 / 1;
+  color: var(--cover-ink, #fff);
 }
-.case-study-view[data-project="rag-cac40"] .case-study-category { color: #e6d9f1; }
-.case-study-view[data-project="rag-cac40"] .case-study-title {
+.case-study-view[data-cover-layout="framed"] .case-study-category { color: var(--cover-accent, #e6d9f1); }
+.case-study-view[data-cover-layout="framed"] .case-study-title {
   max-width: 16ch;
   font-size: clamp(2.4rem, 4.4vw, 4.1rem);
 }
+
+
+.case-study-view[data-cover-layout="framed"] .case-study-hero-code { color: inherit; }
+.case-study-view[data-project="fraud-investigation"] { --cover-bg: #132724; --cover-accent: #acd4c7; }
+.case-study-view[data-project="paperpal"] { --cover-bg: #ece9f4; --cover-ink: #252137; --cover-accent: #5b4a91; }
+.case-study-view[data-project="online-retail-retention"] { --cover-bg: #f1ede5; --cover-ink: #2d2722; --cover-accent: #6a5441; }
+.case-study-view[data-project="credit-card-fraud-detection"] { --cover-bg: #e8eff4; --cover-ink: #20323f; --cover-accent: #325771; }
+
 .case-study-view[data-project="rag-cac40"] figcaption a { text-decoration: underline; }
 
 @media (max-width: 740px) {
-  .case-study-view[data-project="rag-cac40"] .case-study-hero {
+  .case-study-view[data-cover-layout="framed"] .case-study-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     padding: 5rem 20px 2rem;
   }
-  .case-study-view[data-project="rag-cac40"] .case-study-image { grid-area: 2 / 1; }
-  .case-study-view[data-project="rag-cac40"] .case-study-title { font-size: clamp(2rem, 7vw, 3rem); }
+  .case-study-view[data-cover-layout="framed"] .case-study-image { grid-area: 2 / 1; }
+  .case-study-view[data-cover-layout="framed"] .case-study-title { font-size: clamp(2rem, 7vw, 3rem); }
 }
 
 .technical-visual .cac40-table-problem {
